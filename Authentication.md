@@ -1,5 +1,3 @@
-# Authentication
-
 To authenticate user you need to [obtain](https://gist.github.com/unmade/258970c6e841ad3f1414c88501d73338) Google OAuth2 Code first.
 
 ### **`POST /auth/`**
