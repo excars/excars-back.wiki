@@ -8,7 +8,7 @@ To authenticate user you need to [obtain](https://gist.github.com/unmade/258970c
 ```javascript
 {
   "code": <Google OAuth2 Code>,
-  "redirect_uri": <URLto be redirected to>
+  "redirect_uri": <URL to be redirected to>
 }
 ```
 
