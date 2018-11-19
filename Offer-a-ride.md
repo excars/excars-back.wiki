@@ -8,3 +8,5 @@
 6. Backend produces `OFFER_FOR_A_RIDE_ACCEPTED` to the Driver stream in Redis
 7. Backend consumes `OFFER_FOR_A_RIDE_ACCEPTED`
 8. Backend sends `OFFER_FOR_A_RIDE_ACCEPTED` to the Driver
+
+![Event flow](https://res.cloudinary.com/dqdmb8lkr/image/upload/v1542654006/Screenshot_2018-11-19_at_20.56.53_rk2hh2.png)
