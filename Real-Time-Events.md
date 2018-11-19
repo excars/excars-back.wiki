@@ -3,13 +3,15 @@ Table of Contents
 - [From Client to Backend](#from-client-to-backend)
   * [JOIN](#join)
   * [LOCATION](#location)
-  * [OFFER_A_RIDE_REQUEST](#offer_a_ride_request)
-  * [OFFER_A_RIDE_ACCEPT](#offer_a_ride_accept)
-  * [OFFER_A_RIDE_DECLINE](#offer_a_ride_decline)
-  * [OFFER_A_RIDE_CANCEL](#offer_a_ride_cancel)
-- [From Backend to Client](#from-backend-to-client)
+  * [OFFER_FOR_A_RIDE](#offer_for_a_ride)
+  * [ACCEPT_OFFER_FOR_A_RIDE](#accept_offer_for_a_ride)
+  * [DECLINE_OFFER_FOR_A_RIDE_DECLINE](#decline_offer_for_a_ride)
+  * [CANCEL_OFFER_FOR_A_RIDE](#cancel_offer_for_a_ride)
+- [From Backend to Client](#from_backend_to_client)
   * [MAP](#map)
   * [RIDE_OFFER](#ride-offer)
+  * [OFFER_FOR_A_RIDE_ACCEPTED](#offer_for_a_ride_accepted)
+  * [OFFER_FOR_A_RIDE_DECLINED](#offer_for_a_ride_declined)
 
 
 ## From Client to Backend
@@ -42,7 +44,7 @@ Current user location
 
 ***
 
-### `OFFER_A_RIDE_REQUEST`
+### `OFFER_FOR_A_RIDE`
 
 Offers a ride to chosen hitchhiker
 
@@ -55,7 +57,7 @@ Offers a ride to chosen hitchhiker
 
 ***
 
-### `OFFER_A_RIDE_ACCEPT`
+### `ACCEPT_OFFER_FOR_A_RIDE`
 
 Accepts a ride from driver
 
@@ -68,7 +70,7 @@ Accepts a ride from driver
 
 ***
 
-### `OFFER_A_RIDE_DECLINE`
+### `DECLINE_OFFER_FOR_A_RIDE`
 
 Declines a ride from driver
 
@@ -81,7 +83,7 @@ Declines a ride from driver
 
 ***
 
-### `OFFER_A_RIDE_CANCEL`
+### `CANCEL_OFFER_FOR_A_RIDE`
 
 Cancels offer for a ride to hitchhiker. Cancel can only be made before hitchhiker accepts it
 
@@ -128,3 +130,27 @@ Notifies hitchhiker he's been offered a ride
 ```
 
 ***
+
+### `OFFER_FOR_A_RIDE_ACCEPTED`
+
+Notifies driver his offer has been accepted
+
+**Payload**
+```javascript
+{
+  "from": "<HITCHHIKER_UID>"
+}
+```
+
+***
+
+### `OFFER_FOR_A_RIDE_DECLINED`
+
+Notifies driver his offer has been declined
+
+**Payload**
+```javascript
+{
+  "from": "<HITCHHIKER_UID>"
+}
+```
