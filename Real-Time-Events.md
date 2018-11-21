@@ -38,7 +38,8 @@ Current user location
 {
   "latitude": 34.67,
   "longitude": 33.04, 
-  "heading": 180  // degrees
+  "course": 180,  // The direction in which the device is traveling, measured in degrees and relative to due north
+  "speed": 30  // The instantaneous speed of the device, measured in meters per second
 }
 ```
 
