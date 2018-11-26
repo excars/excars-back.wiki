@@ -9,7 +9,7 @@ Table of Contents
   * [CANCEL_OFFER_FOR_A_RIDE](#cancel_offer_for_a_ride)
 - [From Backend to Client](#from_backend_to_client)
   * [MAP](#map)
-  * [RIDE_OFFER](#ride-offer)
+  * [RIDE_OFFER](#ride_offer)
   * [OFFER_FOR_A_RIDE_ACCEPTED](#offer_for_a_ride_accepted)
   * [OFFER_FOR_A_RIDE_DECLINED](#offer_for_a_ride_declined)
 
