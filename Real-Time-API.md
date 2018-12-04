@@ -4,7 +4,8 @@ Table of Contents
   * [LOCATION](#location)
 - [From Backend to Client](#from_backend_to_client)
   * [MAP](#map)
-  * [RIDE_OFFER](#ride_offer)
+  * [RIDE_OFFERED](#ride_offered)
+  * [RIDE_REQUESTED](#ride_requested)
   * [RIDE_ACCEPTED](#ride_accepted)
   * [RIDE_DECLINED](#ride_declined)
 
@@ -65,9 +66,9 @@ List of current drivers and hitchhikers. This event sends every N seconds
 ```
 ***
 
-### `RIDE_OFFER`
+### `RIDE_OFFERED`
 
-Notifies user he's been offered/requested a ride
+Notifies user he's been offered a ride
 
 **Payload**
 ```javascript
@@ -75,6 +76,21 @@ Notifies user he's been offered/requested a ride
   "ride_uid": "<RIDE_UID>",
   "from": "<USER_UID WHO OFFERED A RIDE>",
   "to": "<USER_UID TO WHOM RIDE WAS OFFERED>"
+}
+```
+
+***
+
+### `RIDE_REQUESTED`
+
+Notifies user he's been requested a ride
+
+**Payload**
+```javascript
+{
+  "ride_uid": "<RIDE_UID>",
+  "from": "<USER_UID WHO REQUESTED A RIDE>",
+  "to": "<USER_UID TO WHOM RIDE WAS REQUESTED>"
 }
 ```
 
