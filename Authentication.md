@@ -53,7 +53,7 @@ Authorization: Bearer <JWT Token>
         "email": "user@excars.com",
         "firstName": "FirstName",
         "name": "FirstName LastName",
-        "avatar": "link to avatar",
+        "avatar": "link/to/avatar",
     }
 }
 ```
