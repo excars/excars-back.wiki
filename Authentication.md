@@ -50,7 +50,10 @@ Authorization: Bearer <JWT Token>
     "me": {
         "id": 1,
         "username": "user",
-        "email": "user@excars.com"
+        "email": "user@excars.com",
+        "firstName": "FirstName",
+        "name": "FirstName LastName",
+        "avatar": "link to avatar",
     }
 }
 ```
