@@ -9,6 +9,19 @@ Table of Contents
   * [RIDE_DECLINED](#ride_declined)
 
 
+Real-time interaction is based on WeSockets and includes only one endpoint.
+
+### **`WS /channel/`**
+
+* **Payload**:
+```javascript
+{
+  "type": <EVENT_TYPE>,
+  "data": {...}  // message payload
+}
+```
+
+
 ## From Client to Backend
 
 ***
