@@ -51,9 +51,10 @@ Authorization: Bearer <JWT Token>
         "id": 1,
         "username": "user",
         "email": "user@excars.com",
-        "firstName": "FirstName",
+        "first_name": "FirstName",
         "name": "FirstName LastName",
         "avatar": "link/to/avatar",
+        "role": "driver"|"hitchhiker"|null
     }
 }
 ```
