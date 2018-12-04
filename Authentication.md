@@ -13,7 +13,7 @@ To authenticate user you need to [obtain](https://gist.github.com/unmade/258970c
 or
 ```javascript
 {
-  "it_token": <Google Plus ID Token>,
+  "id_token": <Google Plus ID Token>,
   "redirect_uri": <URL to be redirected to>
 }
 ```
