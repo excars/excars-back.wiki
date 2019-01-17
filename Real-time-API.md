@@ -4,10 +4,9 @@ Table of Contents
   * [LOCATION](#location)
 - [From Backend to Client](#from_backend_to_client)
   * [MAP](#map)
-  * [RIDE_OFFERED](#ride_offered)
   * [RIDE_REQUESTED](#ride_requested)
-  * [RIDE_ACCEPTED](#ride_accepted)
-  * [RIDE_DECLINED](#ride_declined)
+  * [RIDE_REQUEST_ACCEPTED](#ride_request_accepted)
+  * [RIDE_REQUEST_DECLINED](#ride_request_declined)
 
 
 Real-time interaction is based on WeSockets and includes only one endpoint.
@@ -37,7 +36,6 @@ Current user location
   "latitude": 34.67,
   "longitude": 33.04, 
   "course": 179.9,  // The direction in which the device is traveling, measured in degrees and relative to due north
-  "speed": 30.1  // The instantaneous speed of the device, measured in meters per second
 }
 ```
 
@@ -52,69 +50,73 @@ List of current drivers and hitchhikers. This event sends every N seconds
 ```javascript
 [
   {
-    "uid": "<UID>",
-    "role": "driver"|"hitchhiker",
+    "user_uid": "5b7ba7d7-d7c5-4633-9821-e813e19faf25",
+    "role": "driver",
     "location": {
+        "user_uid": "5b7ba7d7-d7c5-4633-9821-e813e19faf25",
         "latitude": 34.67,
         "longitude": 33.04,
         "course": 179.9,
-        "speed": 30.1
-    }
+        "ts": 1547753273.231171
+    },
+    "has_same_ride": true  // indicates whether this member has same ride with current user
   },
   ...
 ]
 ```
 ***
 
-### `RIDE_OFFERED`
-
-Notifies user he's been offered a ride
-
-**Payload**
-```javascript
-{
-  "ride_uid": "<RIDE_UID>",
-  "from": "<USER_UID WHO OFFERED A RIDE>",
-  "to": "<USER_UID TO WHOM RIDE WAS OFFERED>"
-}
-```
-
-***
 
 ### `RIDE_REQUESTED`
 
-Notifies user he's been requested a ride
+Notifies user he's been requested a ride.
+
+* `sender` is profile of who requested/offered a ride
+* `receiver` is profile to whom ride was requested (this is profile of the user who receive this message)
 
 **Payload**
 ```javascript
 {
-  "ride_uid": "<RIDE_UID>",
-  "from": "<USER_UID WHO REQUESTED A RIDE>",
-  "to": "<USER_UID TO WHOM RIDE WAS REQUESTED>"
+  "ride_uid": "2afbd91e-16ea-4e21-ac91-2fdb1c526f5f",
+  "sender": {
+    "uid": "5b7ba7d7-d7c5-4633-9821-e813e19faf25",
+    "name": "User full name",
+    "avatar": "https://path.to.avatar",
+    "role": "driver",
+    "destination": {
+      "name": "Destination Name",
+      "latitude": 34.06,
+      "longitude": 33.03,
+    }
+  },
+  "receiver": {
+    "uid": "0962e92e-3221-4c26-9746-7b4d4d9bd174",
+    "name": "User full name",
+    "avatar": "https://path.to.avatar",
+    "role": "hitchhiker",
+    "destination": {
+      "name": "Destination Name",
+      "latitude": 34.06,
+      "longitude": 33.03,
+    }
+  }
 }
 ```
 
 ***
 
-### `RIDE_ACCEPTED`
+### `RIDE_REQUEST_ACCEPTED`
 
-Notifies user his offer/request has been accepted
+Notifies user his offer/request has been accepted. Payload is the same as in `RIDE_REQUESTED`
 
-**Payload**
-```javascript
-{
-  "ride_uid": "<RIDE_UID>"
-}
-```
+* `sender` is profile of who requested ride (this is profile of the user who receive this message)
+* `receiver` is profile to whom ride was requested and who accepted ride request
 
 ***
 
-### `RIDE_DECLINED`
+### `RIDE_REQUEST_DECLINED`
 
-Notifies user his offer/request has been declined
+Notifies user his offer/request has been declined. Payload is the same as in `RIDE_REQUESTED`
 
-**Payload**
-```javascript
-{
-  "ride_uid": "<RIDE_UID>"
-}
+* `sender` is profile of who requested/offered a ride (this is profile of the user who receive this message)
+* `receiver` is profile to whom ride was requested and who declined ride request
