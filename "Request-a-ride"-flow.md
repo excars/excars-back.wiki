@@ -8,13 +8,13 @@
 ### Basic Flow
 
 1. _Sender_ creates offer/request for a ride by sending POST to `/api/rides`
-    * Backend produces `RIDE_OFFER` to the _receiver_ stream in Redis
+    * Backend produces `RIDE_REQUESTED` to the _receiver_ stream in Redis
 
-2. Backend consumes `RIDE_OFFER` from _receiver_ the stream
-    * Backend sends `RIDE_OFFERED`/`RIDE_REQUESTED` to _receiver_ websocket
+2. Backend consumes `RIDE_REQUESTED` from _receiver_ the stream
+    * Backend sends `RIDE_REQUESTED` to _receiver_ websocket
 
 3. _Receiver_ accepts/declines request/offer for a ride by sending POST to `/api/rides/<ride_uid>`
-    * Backend produces `RIDE_ACCEPTED`/`RIDE_DECLINED` to _sender_ stream
+    * Backend produces `RIDE_REQUEST_ACCEPTED`/`RIDE_REQUEST_DECLINED` to _sender_ stream
 
-4. Backend consumes `RIDE_ACCEPTED`/`RIDE_DECLINED` from _sender_ stream
-    * Backend sends `RIDE_ACCEPTED`/`RIDE_DECLINED` to _sender_ websocket
+4. Backend consumes `RIDE_REQUEST_ACCEPTED`/`RIDE_REQUEST_DECLINED` from _sender_ stream
+    * Backend sends `RIDE_REQUEST_ACCEPTED`/`RIDE_REQUEST_DECLINED` to _sender_ websocket
