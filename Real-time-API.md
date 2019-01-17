@@ -7,6 +7,8 @@ Table of Contents
   * [RIDE_REQUESTED](#ride_requested)
   * [RIDE_REQUEST_ACCEPTED](#ride_request_accepted)
   * [RIDE_REQUEST_DECLINED](#ride_request_declined)
+  * [RIDE_UPDATED](#ride_updated)
+  * [RIDE_CANCELLED](#ride_cancelled)
 
 
 Real-time interaction is based on WeSockets and includes only one endpoint.
@@ -120,3 +122,29 @@ Notifies user his offer/request has been declined. Payload is the same as in `RI
 
 * `sender` is profile of who requested/offered a ride (this is profile of the user who receive this message)
 * `receiver` is profile to whom ride was requested and who declined ride request
+
+***
+
+### `RIDE_UPDATED`
+
+Notifies passengers that ride has been updated, usually when there is new passenger joined.
+
+**Payload**
+```javascript
+{
+  "ride_uid": "2afbd91e-16ea-4e21-ac91-2fdb1c526f5f"
+}
+```
+
+***
+
+### `RIDE_CANCELLED`
+
+Notifies passengers that ride has been updated, usually when driver leaves ride.
+
+**Payload**
+```javascript
+{
+  "ride_uid": "2afbd91e-16ea-4e21-ac91-2fdb1c526f5f"
+}
+```
