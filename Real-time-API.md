@@ -1,4 +1,4 @@
-Table of Contents
+## Table of Contents
 
 - [From Client to Backend](#from-client-to-backend)
   * [LOCATION](#location)
@@ -9,7 +9,6 @@ Table of Contents
   * [RIDE_REQUEST_DECLINED](#ride_request_declined)
   * [RIDE_UPDATED](#ride_updated)
   * [RIDE_CANCELLED](#ride_cancelled)
-
 
 Real-time interaction is based on WeSockets and includes only one endpoint.
 
