@@ -12,7 +12,7 @@
 
 Real-time interaction is based on WeSockets and includes only one endpoint.
 
-### **`WS /channel/`**
+### **`WS /stream`**
 
 * **Payload**:
 ```javascript
