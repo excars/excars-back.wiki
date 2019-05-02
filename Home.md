@@ -11,9 +11,9 @@
 - Production: [https://excars.herokuapp.com](https://excars.herokuapp.com)
 
 Staging is basically always the latest master.
-Production is the latest tag. 
+Production is the latest tag.
 
-> If you are writing browser client, then you need to know `GOOGLE_OAUTH2_KEY` in order social authentication to work.
+API expects [Google ID token](https://developers.google.com/identity/sign-in/web/backend-auth#send-the-id-token-to-your-server) in Authorization header. You also need to know correct Client ID in order to implement Google Oauth within excars application.
 
 ### Developing
 
